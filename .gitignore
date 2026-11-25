@@ -1,0 +1,11 @@
+node_modules/
+dist/
+src/generated
+out/
+*.tgz
+*.tgz.sha256
+.env
+.DS_Store
+
+# local link to the abinest monorepo (see .pnpmfile.cjs)
+.pnpmfile.cjs

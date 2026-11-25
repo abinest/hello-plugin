@@ -1,0 +1,23 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["p_hello_plugin"]
+}
+
+model HelloCall {
+  id        String   @id @default(cuid())
+  roomId    String
+  messageId String
+  userId    String
+  args      String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([roomId, createdAt])
+  @@map("hello_calls")
+  @@schema("p_hello_plugin")
+}
